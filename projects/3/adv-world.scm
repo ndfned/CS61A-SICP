@@ -219,4 +219,9 @@
 (define Noahs (instantiate restaurant 'Noahs bagel 0.50))
 (ask (ask Noahs 'sell Me bagel) 'name) ; bagel
 
+; A8
+; (ask Me 'buy bagel) ; error: not in a restaurant
+; (ask Me 'go-directly-to Noahs)
+; (ask Me 'buy bagel)
+
 ; (load "adv-world.scm")
