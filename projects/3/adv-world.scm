@@ -210,11 +210,8 @@
 ; (ask guy1 'pay-money 75) ; #f
 
 ; A7b
-(define-class (food name)
-              (parent (thing name))
-              )
 (define-class (bagel)
-              (parent (food 'bagel))
+              (parent (food 'bagel 250))
               )
 (define Noahs (instantiate restaurant 'Noahs bagel 0.50))
 (ask (ask Noahs 'sell Me bagel) 'name) ; bagel
@@ -223,5 +220,13 @@
 ; (ask Me 'buy bagel) ; error: not in a restaurant
 ; (ask Me 'go-directly-to Noahs)
 ; (ask Me 'buy bagel)
+
+; B6
+; (define bagel1 (instantiate bagel))
+; (ask Dormitory 'appear bagel1)
+; (ask Me 'take bagel1)
+; (ask Me 'eat)
+; (inventory Me) ; ()
+; (ask Me 'strength) ; 250
 
 ; (load "adv-world.scm")

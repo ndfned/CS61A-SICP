@@ -183,6 +183,16 @@
                 (ask place 'enter self))
               (method (type) 'person)
               (method (person?) #t)
+              (method (eat-single food)
+                      (begin
+                        (ask self 'put 'strength (ask food 'calories))
+                        (set! possessions (delete food possessions))
+                        (ask place 'gone food))
+                      )
+              (method (eat)
+                      (for-each
+                        (lambda (x) (ask self 'eat-single x))
+                        (filter edible? possessions)))
               (method (buy food-type)
                       (if (restaurant? place)
                           (let ((food (ask place 'sell self food-type)))
@@ -257,6 +267,10 @@
                         (set! place new-place)
                         (ask new-place 'enter self)
                         )))
+(define-class (food name calories)
+              (parent (thing name))
+              (method (edible?) #t)
+              )
 
 (define-class (ticket number)
               (parent (thing 'ticket))
@@ -299,10 +313,10 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Implementation of thieves for part two
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(define *foods* '(pizza potstickers coffee))
+; (define *foods* '(pizza potstickers coffee))
 
 (define (edible? thing)
-  (member? (ask thing 'name) *foods*))
+  (ask thing 'edible?))
 
 (define-class (thief name initial-place)
               (parent (person name initial-place))
