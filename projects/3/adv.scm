@@ -173,12 +173,25 @@
               (default-method (lookup message properties))
               )
 
+(define-class (police name place jail)
+              (parent (person name place))
+              (instance-vars
+                (strength 350))
+              (method (notice person)
+                      (if (ask person 'thief?)
+                          (begin
+                            (display "Crime Does Not Pay")
+                            (newline)
+                            (ask person 'lose-all)
+                            (ask person 'go-directly-to jail))
+                          )))
 (define-class (person name place)
               (parent (basic-object))
               (instance-vars
                 (possessions '())
                 (saying "")
-                (money 100))
+                (money 100)
+                (strength 100))
               (initialize
                 (ask place 'enter self))
               (method (type) 'person)
@@ -241,6 +254,9 @@
                       (set! possessions (delete thing possessions))
                       (ask thing 'change-possessor 'no-one)
                       'lost)
+              (method (lose-all)
+                      (for-each (lambda (thing) (ask self 'lose thing)) possessions)
+                      'lost-all)
               (method (talk) (print saying))
               (method (set-talk string) (set! saying string))
               (method (exits) (ask place 'exits))
@@ -321,8 +337,10 @@
 (define-class (thief name initial-place)
               (parent (person name initial-place))
               (instance-vars
-                (behavior 'steal))
+                (behavior 'steal)
+                (strength 150))
               (method (type) 'thief)
+              (method (thief?) #t)
               (method (notice person)
                       (if (eq? behavior 'run)
                           (if (null? (ask (usual 'place) 'exits))
@@ -387,8 +405,13 @@
   (newline))
 
 
+; (define (pick-random set)
+;   (nth (random (length set)) set))
 (define (pick-random set)
-  (nth (random (length set)) set))
+  (list-ref set 0)) ; to fix random is unbound error
+
+(define (go-first-exit person)
+  (ask person 'go (pick-random (ask (ask person 'place) 'exits))))
 
 (define (delete thing stuff)
   (cond ((null? stuff) '())

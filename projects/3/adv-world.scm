@@ -213,6 +213,9 @@
 (define-class (bagel)
               (parent (food 'bagel 250))
               )
+(define-class (coffee)
+              (parent (food 'coffee 35))
+              )
 (define Noahs (instantiate restaurant 'Noahs bagel 0.50))
 (ask (ask Noahs 'sell Me bagel) 'name) ; bagel
 
@@ -228,5 +231,17 @@
 ; (ask Me 'eat)
 ; (inventory Me) ; ()
 ; (ask Me 'strength) ; 250
+
+; B7
+(define guy1 (instantiate person 'Guy1 s-h))
+(ask s-h 'appear (instantiate coffee))
+(ask s-h 'appear (instantiate bagel))
+(ask guy1 'take-all)
+(ask guy1 'go 'west) ; goes to thief's place
+(go-first-exit guy1) ; chases the thief
+(define police1 (instantiate police 'policeguy1 Intermezzo jail))
+(go-first-exit guy1) ; chases the thief
+(whereis nasty) ; jail (guy1 chased thief to police's place, police send them to jail)
+(inventory nasty) ; () (police took thief's possessions)
 
 ; (load "adv-world.scm")
