@@ -198,7 +198,7 @@
               (method (person?) #t)
               (method (eat-single food)
                       (begin
-                        (ask self 'put 'strength (ask food 'calories))
+                        (set! strength (+ strength (ask food 'calories)))
                         (set! possessions (delete food possessions))
                         (ask place 'gone food))
                       )
@@ -234,21 +234,29 @@
                                     (list (ask place 'name) thing)))
                             ((memq thing possessions) (error "You already have it!"))
                             (else
-                              (announce-take name thing)
-                              (set! possessions (cons thing possessions))
-
-                              ;; If somebody already has this object...
-                              (for-each
-                                (lambda (pers)
-                                  (if (and (not (eq? pers self)) ; ignore myself
-                                           (memq thing (ask pers 'possessions)))
-                                      (begin
-                                        (ask pers 'lose thing)
-                                        (have-fit pers))))
-                                (ask place 'people))
-
-                              (ask thing 'change-possessor self)
-                              'taken)))
+                              (let ((owner (find-owner
+                                             (lambda (pers)
+                                               (and (not (eq? pers self)) ; ignore myself
+                                                    (memq thing (ask pers 'possessions))))
+                                             (ask place 'people))))
+                                (if owner
+                                    (if (stronger? owner self)
+                                        (error "Couldn't take the thing: owner is stronger")
+                                        (begin
+                                          (announce-take name thing)
+                                          (set! possessions (cons thing possessions))
+                                          (ask owner 'lose thing)
+                                          (have-fit owner)
+                                          (ask thing 'change-possessor self)
+                                          'taken)
+                                        )
+                                    (begin
+                                      (announce-take name thing)
+                                      (set! possessions (cons thing possessions))
+                                      (ask thing 'change-possessor self)
+                                      'taken)
+                                    )
+                                ))))
 
               (method (lose thing)
                       (set! possessions (delete thing possessions))
@@ -404,6 +412,12 @@
   (display " is upset!")
   (newline))
 
+(define (stronger? person1 person2)
+    (> (ask person1 'strength) (ask person2 'strength)))
+
+(define (find-owner proc things)
+  (let ((x (filter proc things)))
+    (if (null? x) #f (list-ref x 0))))
 
 ; (define (pick-random set)
 ;   (nth (random (length set)) set))

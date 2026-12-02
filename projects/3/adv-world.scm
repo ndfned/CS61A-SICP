@@ -233,15 +233,29 @@
 ; (ask Me 'strength) ; 250
 
 ; B7
-(define guy1 (instantiate person 'Guy1 s-h))
-(ask s-h 'appear (instantiate coffee))
-(ask s-h 'appear (instantiate bagel))
-(ask guy1 'take-all)
-(ask guy1 'go 'west) ; goes to thief's place
-(go-first-exit guy1) ; chases the thief
-(define police1 (instantiate police 'policeguy1 Intermezzo jail))
-(go-first-exit guy1) ; chases the thief
-(whereis nasty) ; jail (guy1 chased thief to police's place, police send them to jail)
-(inventory nasty) ; () (police took thief's possessions)
+; (define guy1 (instantiate person 'Guy1 s-h))
+; (ask s-h 'appear (instantiate coffee))
+; (ask s-h 'appear (instantiate bagel))
+; (ask guy1 'take-all)
+; (ask guy1 'go 'west) ; goes to thief's place
+; (go-first-exit guy1) ; chases the thief
+; (define police1 (instantiate police 'policeguy1 Intermezzo jail))
+; (go-first-exit guy1) ; chases the thief
+; (whereis nasty) ; jail (guy1 chased thief to police's place, police send them to jail)
+; (inventory nasty) ; () (police took thief's possessions)
+
+; revisit B4a: test strength when taking things
+; (define guy1 (instantiate person 'Guy1 s-h))
+; (ask s-h 'appear (instantiate bagel))
+; (ask guy1 'take-all)
+; (ask guy1 'go 'west) ; goes to thief's place, loses the thing (not enough strength)
+
+; (define guy1 (instantiate person 'Guy1 s-h))
+; (ask s-h 'appear (instantiate bagel))
+; (ask guy1 'take-all)
+; (ask guy1 'eat) ; eat bagel to increase strength, bagel gone
+; (ask s-h 'appear (instantiate bagel))
+; (ask guy1 'take-all) ; get another bagel into inventory
+; (ask guy1 'go 'west) ; goes to thief's place, thief fails to steal food bc guy1 stronger
 
 ; (load "adv-world.scm")
