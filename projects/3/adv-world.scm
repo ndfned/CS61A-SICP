@@ -244,7 +244,7 @@
 ; (whereis nasty) ; jail (guy1 chased thief to police's place, police send them to jail)
 ; (inventory nasty) ; () (police took thief's possessions)
 
-; revisit B4a: test strength when taking things
+; B8
 ; (define guy1 (instantiate person 'Guy1 s-h))
 ; (ask s-h 'appear (instantiate bagel))
 ; (ask guy1 'take-all)
